@@ -112,6 +112,23 @@ with u, pair is one code point, dot	5e 2e 24	u	d83d de00	0 2
 with u, lead alone	5e 5c 75 44 38 33 44 24	u	d83d	0 1
 with u, lead alone does not split a pair	5c 75 44 38 33 44	u	d83d de00	none
 with u, short \u	5c 75 31 32	u	75 31 32	error
+with u, lead then another escape	5e 5c 75 44 38 33 44 5c 75 30 30 34 31 24	u	d83d 41	0 2
+with u, lead then another escape, digits	5e 5c 75 44 38 33 44 5c 75 30 30 34 31 24	u	d83d 30 30 34 31	none
+with u, lead then another escape in a class	5e 5b 5c 75 44 38 33 44 5c 75 30 30 34 31 5d 2b 24	u	30 30 34 31	none
+with u, lead then a short escape	5e 5c 75 44 38 33 44 5c 75 44 45 30 24	u	d83d 44 45 30	error
+with u, lead then a braced trail	5c 75 44 38 33 44 5c 75 7b 44 45 30 30 7d	u	d83d 78	none
+signed \u without u	5e 5c 75 2b 30 34 31 24		75 75 30 34 31	0 5
+signed \u without u, A	5e 5c 75 2b 30 34 31 24		41	none
+signed \u without u in a class	5e 5b 5c 75 2b 30 34 31 5d 2b 24		75 2b 30 34 31	0 5
+signed braces with u	5c 75 7b 2b 34 31 7d	u	41	error
+signed braces in a group name	28 3f 3c 5c 75 7b 2b 36 31 7d 3e 78 29		78	error
+signed \u in a group name	28 3f 3c 5c 75 2b 30 36 31 3e 78 29		78	error
+v literal long s	5e 17f 24	iv	73	0 1
+v literal s on long s	5e 73 24	iv	17f	0 1
+v literal ypogegrammeni	5e 1f80 24	iv	1f88	0 1
+v backreference long s	5e 28 17f 29 5c 31 24	iv	17f 73	0 2
+v class long s	5e 5b 17f 5d 24	iv	73	0 1
+v literal dotless i	5e 131 24	iv	69	none
 quantified assertion \b*	5c 62 2a		61	error
 quantified assertion \B{2}	5c 42 7b 32 7d		61	error
 quantified assertion \b+	5c 62 2b		61	error

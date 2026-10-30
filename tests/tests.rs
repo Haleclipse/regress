@@ -1899,8 +1899,9 @@ fn test_unicode_folding() {
 
 /// 262 test/language/literals/regexp/u-case-mapping.js
 fn test_unicode_folding_tc(tc: TestConfig) {
-    tc.test_match_fails(r"\u{212A}", "i", "k");
-    tc.test_match_fails(r"\u{212A}", "i", "K");
+    // Without `u` the braced form is not an escape; the file writes Hex4Digits.
+    tc.test_match_fails(&hex4_escape(0x212A), "i", "k");
+    tc.test_match_fails(&hex4_escape(0x212A), "i", "K");
     tc.test_match_fails(r"\u{212A}", "u", "k");
     tc.test_match_fails(r"\u{212A}", "u", "K");
     tc.test_match_succeeds(r"\u{212A}", "iu", "k");

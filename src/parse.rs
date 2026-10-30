@@ -471,7 +471,11 @@ where
         if !self.flags.icase {
             return ir::Node::Char { c };
         }
-        let class = unicode::expand_code_point(c, self.flags.icase, self.flags.unicode);
+        let class = unicode::expand_code_point(
+            c,
+            self.flags.icase,
+            self.flags.unicode || self.flags.unicode_sets,
+        );
         match class.len() {
             1 => ir::Node::Char { c: class[0] },
             2..=MAX_CHAR_SET_LENGTH => ir::Node::CharSet(class),
@@ -1787,8 +1791,9 @@ where
                 }
             }
 
+            // HexDigits only: `from_str_radix` would also take a leading `+`.
             match u32::from_str_radix(&s, 16) {
-                Ok(u) => {
+                Ok(u) if s.bytes().all(|b| b.is_ascii_hexdigit()) => {
                     if u > 0x10_FFFF {
                         self.input = orig_input;
                         None
@@ -1814,15 +1819,16 @@ where
                 }
             }
             match u16::from_str_radix(&s, 16) {
-                Ok(u) => {
+                Ok(u) if s.bytes().all(|b| b.is_ascii_hexdigit()) => {
                     if unicode_mode && (0xD800..=0xDBFF).contains(&u) {
                         // Found a high surrogate. Try to parse a low surrogate next
-                        // to see if we can rebuild the original `char`
-
+                        // to see if we can rebuild the original `char`. Without one,
+                        // the input resumes before the second `\u`, which is an
+                        // escape of its own.
+                        orig_input = self.input.clone();
                         if !self.try_consume_str("\\u") {
                             return Some(u as u32);
                         }
-                        orig_input = self.input.clone();
 
                         // A poor man's try block to handle the backtracking
                         // in a single place instead of every time we want to return.
@@ -1835,6 +1841,9 @@ where
                                 s.push(c);
                             }
 
+                            if !s.bytes().all(|b| b.is_ascii_hexdigit()) {
+                                return None;
+                            }
                             let uu = u16::from_str_radix(&s, 16).ok()?;
                             let ch = char::decode_utf16([u, uu]).next()?.ok()?;
                             Some(u32::from(ch))

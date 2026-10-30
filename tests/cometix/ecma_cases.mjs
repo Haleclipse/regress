@@ -93,6 +93,26 @@ add('with u, pair is one code point, dot', '^.$', 'u', SMILE)
 add('with u, lead alone', '^\\uD83D$', 'u', c(0xd83d))
 add('with u, lead alone does not split a pair', '\\uD83D', 'u', SMILE)
 add('with u, short \\u', '\\u12', 'u', 'u12')
+// A lead-surrogate escape followed by another escape that is not a trail.
+add('with u, lead then another escape', '^\\uD83D\\u0041$', 'u', c(0xd83d) + 'A')
+add('with u, lead then another escape, digits', '^\\uD83D\\u0041$', 'u', c(0xd83d) + '0041')
+add('with u, lead then another escape in a class', '^[\\uD83D\\u0041]+$', 'u', '0041')
+add('with u, lead then a short escape', '^\\uD83D\\uDE0$', 'u', c(0xd83d) + 'DE0')
+add('with u, lead then a braced trail', '\\uD83D\\u{DE00}', 'u', c(0xd83d) + 'x')
+// Hex digits only: no sign.
+add('signed \\u without u', '^\\u+041$', '', 'uu041')
+add('signed \\u without u, A', '^\\u+041$', '', 'A')
+add('signed \\u without u in a class', '^[\\u+041]+$', '', 'u+041')
+add('signed braces with u', '\\u{+41}', 'u', 'A')
+add('signed braces in a group name', '(?<\\u{+61}>x)', '', 'x')
+add('signed \\u in a group name', '(?<\\u+061>x)', '', 'x')
+// With v, case folding is the Unicode one, as with u.
+add('v literal long s', `^${c(0x17f)}$`, 'iv', 's')
+add('v literal s on long s', '^s$', 'iv', c(0x17f))
+add('v literal ypogegrammeni', `^${c(0x1f80)}$`, 'iv', c(0x1f88))
+add('v backreference long s', `^(${c(0x17f)})\\1$`, 'iv', c(0x17f) + 's')
+add('v class long s', `^[${c(0x17f)}]$`, 'iv', 's')
+add('v literal dotless i', `^${c(0x131)}$`, 'iv', 'i')
 
 // 3. A quantifier on `\b`, `\B`, `^`, `$` or a lookbehind is a syntax error;
 //    without `u`, a lookahead may be quantified (Annex B).
