@@ -74,7 +74,7 @@ impl ClassSet {
 
     fn node(self, icase: bool, negate_set: bool) -> ir::Node {
         let codepoints = if icase {
-            unicode::add_icase_code_points(self.codepoints)
+            unicode::add_icase_code_points(self.codepoints, true)
         } else {
             self.codepoints
         };
@@ -339,11 +339,16 @@ fn codepoints_from_class(ct: CharacterClassType, positive: bool) -> CodePointSet
 
 /// \return a Bracket for a given character escape (positive or negative).
 /// For icase mode, we expand the positive set first, then invert if needed.
-fn make_bracket_class(ct: CharacterClassType, positive: bool, icase: bool) -> ir::Node {
+fn make_bracket_class(
+    ct: CharacterClassType,
+    positive: bool,
+    icase: bool,
+    unicode: bool,
+) -> ir::Node {
     // Get the positive (non-inverted) set, perform any icase expansion, then maybe invert.
     let mut cps = codepoints_from_class_positive(ct);
     if icase {
-        cps = unicode::add_icase_code_points(cps);
+        cps = unicode::add_icase_code_points(cps, unicode);
     }
     if !positive {
         cps = cps.inverted();
@@ -847,7 +852,10 @@ where
                 Some(']') => {
                     self.consume(']');
                     if self.flags.icase {
-                        result.cps = unicode::add_icase_code_points(result.cps);
+                        result.cps = unicode::add_icase_code_points(
+                            result.cps,
+                            self.flags.unicode || self.flags.unicode_sets,
+                        );
                     }
                     return Ok(ir::Node::Bracket(result));
                 }
@@ -1599,6 +1607,7 @@ where
                     CharacterClassType::Digits,
                     c == 'd' as u32,
                     self.flags.icase,
+                    self.flags.unicode || self.flags.unicode_sets,
                 ))
             }
 
@@ -1608,6 +1617,7 @@ where
                     CharacterClassType::Spaces,
                     c == 's' as u32,
                     self.flags.icase,
+                    self.flags.unicode || self.flags.unicode_sets,
                 ))
             }
 
@@ -1617,6 +1627,7 @@ where
                     CharacterClassType::Words,
                     c == 'w' as u32,
                     self.flags.icase,
+                    self.flags.unicode || self.flags.unicode_sets,
                 ))
             }
 
@@ -1634,9 +1645,9 @@ where
                             // For \P (inverted): complement before expansion so that case
                             // variants of the complement are included (existential quantifier).
                             if negate {
-                                cps = unicode::add_icase_code_points(cps.inverted());
+                                cps = unicode::add_icase_code_points(cps.inverted(), true);
                             } else {
-                                cps = unicode::add_icase_code_points(cps);
+                                cps = unicode::add_icase_code_points(cps, true);
                             }
                             Ok(ir::Node::Bracket(BracketContents { invert: false, cps }))
                         } else {
