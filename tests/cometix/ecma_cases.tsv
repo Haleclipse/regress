@@ -1,0 +1,123 @@
+literal i / I	5e 69 24	i	49	0 1
+class [i] / I	5e 5b 69 5d 24	i	49	0 1
+literal i / ı	5e 69 24	i	131	none
+class [i] / ı	5e 5b 69 5d 24	i	131	none
+literal i / İ	5e 69 24	i	130	none
+class [i] / İ	5e 5b 69 5d 24	i	130	none
+literal ı / I	5e 131 24	i	49	none
+class [ı] / I	5e 5b 131 5d 24	i	49	none
+literal ı / i	5e 131 24	i	69	none
+class [ı] / i	5e 5b 131 5d 24	i	69	none
+literal ı / ı	5e 131 24	i	131	0 1
+class [ı] / ı	5e 5b 131 5d 24	i	131	0 1
+literal s / S	5e 73 24	i	53	0 1
+class [s] / S	5e 5b 73 5d 24	i	53	0 1
+literal s / ſ	5e 73 24	i	17f	none
+class [s] / ſ	5e 5b 73 5d 24	i	17f	none
+literal ſ / s	5e 17f 24	i	73	none
+class [ſ] / s	5e 5b 17f 5d 24	i	73	none
+literal ſ / S	5e 17f 24	i	53	none
+class [ſ] / S	5e 5b 17f 5d 24	i	53	none
+literal ſ / ſ	5e 17f 24	i	17f	0 1
+class [ſ] / ſ	5e 5b 17f 5d 24	i	17f	0 1
+literal k / K	5e 6b 24	i	4b	0 1
+class [k] / K	5e 5b 6b 5d 24	i	4b	0 1
+literal k / K	5e 6b 24	i	212a	none
+class [k] / K	5e 5b 6b 5d 24	i	212a	none
+literal K / k	5e 212a 24	i	6b	none
+class [K] / k	5e 5b 212a 5d 24	i	6b	none
+literal K / K	5e 212a 24	i	4b	none
+class [K] / K	5e 5b 212a 5d 24	i	4b	none
+literal K / K	5e 212a 24	i	212a	0 1
+class [K] / K	5e 5b 212a 5d 24	i	212a	0 1
+literal å / Å	5e e5 24	i	c5	0 1
+class [å] / Å	5e 5b e5 5d 24	i	c5	0 1
+literal å / Å	5e e5 24	i	212b	none
+class [å] / Å	5e 5b e5 5d 24	i	212b	none
+literal Å / å	5e 212b 24	i	e5	none
+class [Å] / å	5e 5b 212b 5d 24	i	e5	none
+literal Å / Å	5e 212b 24	i	c5	none
+class [Å] / Å	5e 5b 212b 5d 24	i	c5	none
+literal ω / Ω	5e 3c9 24	i	3a9	0 1
+class [ω] / Ω	5e 5b 3c9 5d 24	i	3a9	0 1
+literal ω / Ω	5e 3c9 24	i	2126	none
+class [ω] / Ω	5e 5b 3c9 5d 24	i	2126	none
+literal Ω / ω	5e 2126 24	i	3c9	none
+class [Ω] / ω	5e 5b 2126 5d 24	i	3c9	none
+literal Ω / Ω	5e 2126 24	i	3a9	none
+class [Ω] / Ω	5e 5b 2126 5d 24	i	3a9	none
+literal ß / ẞ	5e df 24	i	1e9e	none
+class [ß] / ẞ	5e 5b df 5d 24	i	1e9e	none
+literal ß / SS	5e df 24	i	53 53	none
+class [ß] / SS	5e 5b df 5d 24	i	53 53	none
+literal ẞ / ß	5e 1e9e 24	i	df	none
+class [ẞ] / ß	5e 5b 1e9e 5d 24	i	df	none
+literal θ / Θ	5e 3b8 24	i	398	0 1
+class [θ] / Θ	5e 5b 3b8 5d 24	i	398	0 1
+literal θ / ϴ	5e 3b8 24	i	3f4	none
+class [θ] / ϴ	5e 5b 3b8 5d 24	i	3f4	none
+literal ϴ / θ	5e 3f4 24	i	3b8	none
+class [ϴ] / θ	5e 5b 3f4 5d 24	i	3b8	none
+literal ϴ / Θ	5e 3f4 24	i	398	none
+class [ϴ] / Θ	5e 5b 3f4 5d 24	i	398	none
+literal ᾀ / ᾈ	5e 1f80 24	i	1f88	none
+class [ᾀ] / ᾈ	5e 5b 1f80 5d 24	i	1f88	none
+literal ᾈ / ᾀ	5e 1f88 24	i	1f80	none
+class [ᾈ] / ᾀ	5e 5b 1f88 5d 24	i	1f80	none
+literal ᾳ / ᾼ	5e 1fb3 24	i	1fbc	none
+class [ᾳ] / ᾼ	5e 5b 1fb3 5d 24	i	1fbc	none
+literal µ / Μ	5e b5 24	i	39c	0 1
+class [µ] / Μ	5e 5b b5 5d 24	i	39c	0 1
+literal µ / μ	5e b5 24	i	3bc	0 1
+class [µ] / μ	5e 5b b5 5d 24	i	3bc	0 1
+literal ÿ / Ÿ	5e ff 24	i	178	0 1
+class [ÿ] / Ÿ	5e 5b ff 5d 24	i	178	0 1
+literal ǆ / ǅ	5e 1c6 24	i	1c5	0 1
+class [ǆ] / ǅ	5e 5b 1c6 5d 24	i	1c5	0 1
+literal ǆ / Ǆ	5e 1c6 24	i	1c4	0 1
+class [ǆ] / Ǆ	5e 5b 1c6 5d 24	i	1c4	0 1
+set [a-z] / K	5e 5b 61 2d 7a 5d 24	i	212a	none
+set [a-z] / ſ	5e 5b 61 2d 7a 5d 24	i	17f	none
+set [a-z] / ı	5e 5b 61 2d 7a 5d 24	i	131	none
+set [^k] / K	5e 5b 5e 6b 5d 24	i	212a	0 1
+set [^s] / ſ	5e 5b 5e 73 5d 24	i	17f	0 1
+set \w / K	5e 5c 77 24	i	212a	none
+set \w / ſ	5e 5c 77 24	i	17f	none
+set \W / K	5e 5c 57 24	i	212a	0 1
+set \W / ſ	5e 5c 57 24	i	17f	0 1
+set [\w] / K	5e 5b 5c 77 5d 24	i	212a	none
+set [\W] / k	5e 5b 5c 57 5d 24	i	6b	none
+set [\W] / K	5e 5b 5c 57 5d 24	i	212a	0 1
+set [^\W] / K	5e 5b 5e 5c 57 5d 24	i	212a	none
+set \b / K	5e 5c 62 24	i	212a	none
+backreference (a)\1	5e 28 17f 29 5c 31 24	i	17f 73	none
+backreference (k)\1	5e 28 6b 29 5c 31 24	i	6b 212a	none
+sed-style [\W] over ASCII	5b 5c 57 5d	i	4b 61 73 6b 20 2d	4 5
+escaped surrogate pair	5e 5c 75 44 38 33 44 5c 75 44 45 30 30 24		d83d de00	0 2
+escaped surrogate pair, two dots	5e 5c 75 44 38 33 44 2e 24		d83d de00	0 2
+escaped surrogate pair in a class	5e 5b 5c 75 44 38 33 44 5c 75 44 45 30 30 5d 24		de00	0 1
+braces without u	5e 5c 75 7b 34 31 7d 24		41	none
+braces without u, repeated	5e 5c 75 7b 33 7d 24		75 75 75	0 3
+literal astral	5e d83d de00 24		d83d de00	0 2
+literal astral, two dots	5e 2e 2e 24		d83d de00	0 2
+literal astral in a class	5e 5b d83d de00 5d 24		de00	0 1
+with u, pair is one code point	5e 5c 75 44 38 33 44 5c 75 44 45 30 30 24	u	d83d de00	0 2
+with u, braces	5e 5c 75 7b 31 46 36 30 30 7d 24	u	d83d de00	0 2
+quantified assertion \b*	5c 62 2a		61	error
+quantified assertion \B{2}	5c 42 7b 32 7d		61	error
+quantified assertion \b+	5c 62 2b		61	error
+quantified assertion ^*	5e 2a		61	error
+quantified assertion $+	24 2b		61	error
+quantified assertion (?<=a)*	28 3f 3c 3d 61 29 2a		61	error
+quantified assertion (?<!a)?	28 3f 3c 21 61 29 3f		61	error
+quantified lookahead, no u	28 3f 3d 61 29 2a 61		61	0 1
+quantified lookahead, u	28 3f 3d 61 29 2a 61	u	61	error
+duplicate names / aa	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24		61 61	0 2
+duplicate names / bb	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24		62 62	0 2
+duplicate names / ab	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24		61 62	none
+duplicate names / ba	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24		62 61	none
+duplicate names / a	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24		61	none
+duplicate names / b	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24		62	none
+duplicate names, none participated	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 3f 5c 6b 3c 6e 3e 24			0 0
+astral group name	28 3f 3c d835 dc9c 3e 78 29		78	0 1
+astral group name, escaped	28 3f 3c 5c 75 7b 31 64 34 39 63 7d 3e 78 29		78	0 1
