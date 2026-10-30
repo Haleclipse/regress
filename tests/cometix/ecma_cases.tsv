@@ -131,6 +131,25 @@ duplicate names / ba	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29
 duplicate names / a	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24		61	none
 duplicate names / b	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24		62	none
 duplicate names, none participated	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 3f 5c 6b 3c 6e 3e 24			0 0
+duplicate names in a loop / abb	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 2b 5c 6b 3c 6e 3e 24		61 62 62	0 3
+duplicate names in a loop / aba	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 2b 5c 6b 3c 6e 3e 24		61 62 61	none
+duplicate names in a loop / baa	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 2b 5c 6b 3c 6e 3e 24		62 61 61	0 3
+duplicate names in a loop / bab	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 2b 5c 6b 3c 6e 3e 24		62 61 62	none
+duplicate names in a loop / ab	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 2b 5c 6b 3c 6e 3e 24		61 62	none
+duplicate names, lookbehind after / ac	28 3f 3c 3d 5c 6b 3c 6e 3e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 29 63		61 63	none
+duplicate names, lookbehind before / ac	28 3f 3c 3d 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 29 63		61 63	1 2
+duplicate names, lookbehind after / aac	28 3f 3c 3d 5c 6b 3c 6e 3e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 29 63		61 61 63	2 3
+duplicate names, lookbehind before / aac	28 3f 3c 3d 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 29 63		61 61 63	2 3
+duplicate names, lookbehind after / bbc	28 3f 3c 3d 5c 6b 3c 6e 3e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 29 63		62 62 63	2 3
+duplicate names, lookbehind before / bbc	28 3f 3c 3d 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 29 63		62 62 63	2 3
+duplicate names, lookbehind after / bac	28 3f 3c 3d 5c 6b 3c 6e 3e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 29 63		62 61 63	none
+duplicate names, lookbehind before / bac	28 3f 3c 3d 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 29 63		62 61 63	2 3
+three duplicate names / aa	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 7c 28 3f 3c 6e 3e 63 29 29 5c 6b 3c 6e 3e 24		61 61	0 2
+three duplicate names / bb	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 7c 28 3f 3c 6e 3e 63 29 29 5c 6b 3c 6e 3e 24		62 62	0 2
+three duplicate names / ab	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 7c 28 3f 3c 6e 3e 63 29 29 5c 6b 3c 6e 3e 24		61 62	none
+three duplicate names / cc	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 7c 28 3f 3c 6e 3e 63 29 29 5c 6b 3c 6e 3e 24		63 63	0 2
+three duplicate names / c	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 7c 28 3f 3c 6e 3e 63 29 29 5c 6b 3c 6e 3e 24		63	none
+duplicate names, icase	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24	i	62 42	0 2
 astral group name	28 3f 3c d835 dc9c 3e 78 29		78	0 1
 astral group name, escaped	28 3f 3c 5c 75 7b 31 64 34 39 63 7d 3e 78 29		78	0 1
 astral group name, escaped pair	28 3f 3c 5c 75 44 38 33 35 5c 75 44 43 39 43 3e 78 29		78	0 1

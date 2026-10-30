@@ -1729,20 +1729,23 @@ where
                         }
                     }
                     _ => {
-                        // Unusual case of multiple groups sharing a name: the backref should try each in turn.
-                        // Lower to alternations of backreferences. Reverse to keep it right-associative: a | (b | (c | d))...
+                        // Unusual case of multiple groups sharing a name: the backref matches
+                        // whichever of them participated, or the empty string if none did
+                        // (BackreferenceMatcher). They sit in different alternatives and a
+                        // quantifier resets them each iteration, so at most one is set; a
+                        // backreference to an unset group matches empty, so the catenation of
+                        // all of them is that matcher. An alternation is not: it would retry
+                        // a failed backreference as an empty match of an unset group.
                         let icase = self.flags.icase;
-                        let backrefs =
+                        make_cat(
                             group_indices
                                 .iter()
-                                .rev()
                                 .map(|group_index| ir::Node::BackRef {
                                     group: *group_index + 1,
                                     icase,
-                                });
-                        backrefs
-                            .reduce(|right, left| ir::Node::Alt(Box::new(left), Box::new(right)))
-                            .unwrap()
+                                })
+                                .collect(),
+                        )
                     }
                 };
                 Ok(node)

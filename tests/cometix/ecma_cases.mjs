@@ -110,6 +110,17 @@ for (const input of ['aa', 'bb', 'ab', 'ba', 'a', 'b']) {
   add(`duplicate names / ${input}`, '^(?:(?<n>a)|(?<n>b))\\k<n>$', '', input)
 }
 add('duplicate names, none participated', '^(?:(?<n>a)|(?<n>b))?\\k<n>$', '', '')
+for (const input of ['abb', 'aba', 'baa', 'bab', 'ab']) {
+  add(`duplicate names in a loop / ${input}`, '^(?:(?<n>a)|(?<n>b))+\\k<n>$', '', input)
+}
+for (const input of ['ac', 'aac', 'bbc', 'bac']) {
+  add(`duplicate names, lookbehind after / ${input}`, '(?<=\\k<n>(?:(?<n>a)|(?<n>b)))c', '', input)
+  add(`duplicate names, lookbehind before / ${input}`, '(?<=(?:(?<n>a)|(?<n>b))\\k<n>)c', '', input)
+}
+for (const input of ['aa', 'bb', 'ab', 'cc', 'c']) {
+  add(`three duplicate names / ${input}`, '^(?:(?<n>a)|(?<n>b)|(?<n>c))\\k<n>$', '', input)
+}
+add('duplicate names, icase', '^(?:(?<n>a)|(?<n>b))\\k<n>$', 'i', 'bB')
 
 // 5. A group name holding an astral character, written as code units.
 const SCRIPT_A = String.fromCodePoint(0x1d49c)
