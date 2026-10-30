@@ -25389,7 +25389,7 @@ pub(crate) fn script_extensions_value_ranges(
     }
 }
 
-pub(crate) const TO_UPPERCASE: [FoldRange; 194] = [
+pub(crate) const TO_UPPERCASE: [FoldRange; 182] = [
     FoldRange::from(0x61, 26, -32, 1),
     FoldRange::from(0xB5, 1, 743, 1),
     FoldRange::from(0xE0, 23, -32, 1),
@@ -25572,18 +25572,6 @@ pub(crate) const TO_UPPERCASE: [FoldRange; 194] = [
     FoldRange::from(0xAB53, 1, -928, 1),
     FoldRange::from(0xAB70, 80, -38864, 1),
     FoldRange::from(0xFF41, 26, -32, 1),
-    FoldRange::from(0x10428, 40, -40, 1),
-    FoldRange::from(0x104D8, 36, -40, 1),
-    FoldRange::from(0x10597, 11, -39, 1),
-    FoldRange::from(0x105A3, 15, -39, 1),
-    FoldRange::from(0x105B3, 7, -39, 1),
-    FoldRange::from(0x105BB, 2, -39, 1),
-    FoldRange::from(0x10CC0, 51, -64, 1),
-    FoldRange::from(0x10D70, 22, -32, 1),
-    FoldRange::from(0x118C0, 32, -32, 1),
-    FoldRange::from(0x16E60, 32, -32, 1),
-    FoldRange::from(0x16EBB, 25, -27, 1),
-    FoldRange::from(0x1E922, 34, -34, 1),
 ];
 
 static BASIC_EMOJI: &[&[u32]; 1400] = &[

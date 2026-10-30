@@ -129,6 +129,102 @@ v literal ypogegrammeni	5e 1f80 24	iv	1f88	0 1
 v backreference long s	5e 28 17f 29 5c 31 24	iv	17f 73	0 2
 v class long s	5e 5b 17f 5d 24	iv	73	0 1
 v literal dotless i	5e 131 24	iv	69	none
+ui ^[\W]$ / k	5e 5b 5c 57 5d 24	ui	6b	none
+ui ^[\W]$ / s	5e 5b 5c 57 5d 24	ui	73	none
+ui ^[\W]$ / K	5e 5b 5c 57 5d 24	ui	4b	none
+ui ^[\W]$ / S	5e 5b 5c 57 5d 24	ui	53	none
+ui ^[\W]$ / ſ	5e 5b 5c 57 5d 24	ui	17f	none
+ui ^[\W]$ / K	5e 5b 5c 57 5d 24	ui	212a	none
+ui ^[\W]$ / -	5e 5b 5c 57 5d 24	ui	2d	0 1
+ui ^[\W]$ / é	5e 5b 5c 57 5d 24	ui	e9	0 1
+ui ^\W$ / k	5e 5c 57 24	ui	6b	none
+ui ^\W$ / s	5e 5c 57 24	ui	73	none
+ui ^\W$ / K	5e 5c 57 24	ui	4b	none
+ui ^\W$ / S	5e 5c 57 24	ui	53	none
+ui ^\W$ / ſ	5e 5c 57 24	ui	17f	none
+ui ^\W$ / K	5e 5c 57 24	ui	212a	none
+ui ^\W$ / -	5e 5c 57 24	ui	2d	0 1
+ui ^\W$ / é	5e 5c 57 24	ui	e9	0 1
+ui ^[^\W]$ / k	5e 5b 5e 5c 57 5d 24	ui	6b	0 1
+ui ^[^\W]$ / s	5e 5b 5e 5c 57 5d 24	ui	73	0 1
+ui ^[^\W]$ / K	5e 5b 5e 5c 57 5d 24	ui	4b	0 1
+ui ^[^\W]$ / S	5e 5b 5e 5c 57 5d 24	ui	53	0 1
+ui ^[^\W]$ / ſ	5e 5b 5e 5c 57 5d 24	ui	17f	0 1
+ui ^[^\W]$ / K	5e 5b 5e 5c 57 5d 24	ui	212a	0 1
+ui ^[^\W]$ / -	5e 5b 5e 5c 57 5d 24	ui	2d	none
+ui ^[^\W]$ / é	5e 5b 5e 5c 57 5d 24	ui	e9	none
+ui ^[\W\d]$ / k	5e 5b 5c 57 5c 64 5d 24	ui	6b	none
+ui ^[\W\d]$ / s	5e 5b 5c 57 5c 64 5d 24	ui	73	none
+ui ^[\W\d]$ / K	5e 5b 5c 57 5c 64 5d 24	ui	4b	none
+ui ^[\W\d]$ / S	5e 5b 5c 57 5c 64 5d 24	ui	53	none
+ui ^[\W\d]$ / ſ	5e 5b 5c 57 5c 64 5d 24	ui	17f	none
+ui ^[\W\d]$ / K	5e 5b 5c 57 5c 64 5d 24	ui	212a	none
+ui ^[\W\d]$ / -	5e 5b 5c 57 5c 64 5d 24	ui	2d	0 1
+ui ^[\W\d]$ / é	5e 5b 5c 57 5c 64 5d 24	ui	e9	0 1
+ui ^[^\w]$ / k	5e 5b 5e 5c 77 5d 24	ui	6b	none
+ui ^[^\w]$ / s	5e 5b 5e 5c 77 5d 24	ui	73	none
+ui ^[^\w]$ / K	5e 5b 5e 5c 77 5d 24	ui	4b	none
+ui ^[^\w]$ / S	5e 5b 5e 5c 77 5d 24	ui	53	none
+ui ^[^\w]$ / ſ	5e 5b 5e 5c 77 5d 24	ui	17f	none
+ui ^[^\w]$ / K	5e 5b 5e 5c 77 5d 24	ui	212a	none
+ui ^[^\w]$ / -	5e 5b 5e 5c 77 5d 24	ui	2d	0 1
+ui ^[^\w]$ / é	5e 5b 5e 5c 77 5d 24	ui	e9	0 1
+ui ^[\w]$ / k	5e 5b 5c 77 5d 24	ui	6b	0 1
+ui ^[\w]$ / s	5e 5b 5c 77 5d 24	ui	73	0 1
+ui ^[\w]$ / K	5e 5b 5c 77 5d 24	ui	4b	0 1
+ui ^[\w]$ / S	5e 5b 5c 77 5d 24	ui	53	0 1
+ui ^[\w]$ / ſ	5e 5b 5c 77 5d 24	ui	17f	0 1
+ui ^[\w]$ / K	5e 5b 5c 77 5d 24	ui	212a	0 1
+ui ^[\w]$ / -	5e 5b 5c 77 5d 24	ui	2d	none
+ui ^[\w]$ / é	5e 5b 5c 77 5d 24	ui	e9	none
+vi ^[\W]$ / k	5e 5b 5c 57 5d 24	vi	6b	none
+vi ^[\W]$ / s	5e 5b 5c 57 5d 24	vi	73	none
+vi ^[\W]$ / K	5e 5b 5c 57 5d 24	vi	4b	none
+vi ^[\W]$ / S	5e 5b 5c 57 5d 24	vi	53	none
+vi ^[\W]$ / ſ	5e 5b 5c 57 5d 24	vi	17f	none
+vi ^[\W]$ / K	5e 5b 5c 57 5d 24	vi	212a	none
+vi ^[\W]$ / -	5e 5b 5c 57 5d 24	vi	2d	0 1
+vi ^[\W]$ / é	5e 5b 5c 57 5d 24	vi	e9	0 1
+vi ^\W$ / k	5e 5c 57 24	vi	6b	none
+vi ^\W$ / s	5e 5c 57 24	vi	73	none
+vi ^\W$ / K	5e 5c 57 24	vi	4b	none
+vi ^\W$ / S	5e 5c 57 24	vi	53	none
+vi ^\W$ / ſ	5e 5c 57 24	vi	17f	none
+vi ^\W$ / K	5e 5c 57 24	vi	212a	none
+vi ^\W$ / -	5e 5c 57 24	vi	2d	0 1
+vi ^\W$ / é	5e 5c 57 24	vi	e9	0 1
+vi ^[^\W]$ / k	5e 5b 5e 5c 57 5d 24	vi	6b	0 1
+vi ^[^\W]$ / s	5e 5b 5e 5c 57 5d 24	vi	73	0 1
+vi ^[^\W]$ / K	5e 5b 5e 5c 57 5d 24	vi	4b	0 1
+vi ^[^\W]$ / S	5e 5b 5e 5c 57 5d 24	vi	53	0 1
+vi ^[^\W]$ / ſ	5e 5b 5e 5c 57 5d 24	vi	17f	0 1
+vi ^[^\W]$ / K	5e 5b 5e 5c 57 5d 24	vi	212a	0 1
+vi ^[^\W]$ / -	5e 5b 5e 5c 57 5d 24	vi	2d	none
+vi ^[^\W]$ / é	5e 5b 5e 5c 57 5d 24	vi	e9	none
+vi ^[\W\d]$ / k	5e 5b 5c 57 5c 64 5d 24	vi	6b	none
+vi ^[\W\d]$ / s	5e 5b 5c 57 5c 64 5d 24	vi	73	none
+vi ^[\W\d]$ / K	5e 5b 5c 57 5c 64 5d 24	vi	4b	none
+vi ^[\W\d]$ / S	5e 5b 5c 57 5c 64 5d 24	vi	53	none
+vi ^[\W\d]$ / ſ	5e 5b 5c 57 5c 64 5d 24	vi	17f	none
+vi ^[\W\d]$ / K	5e 5b 5c 57 5c 64 5d 24	vi	212a	none
+vi ^[\W\d]$ / -	5e 5b 5c 57 5c 64 5d 24	vi	2d	0 1
+vi ^[\W\d]$ / é	5e 5b 5c 57 5c 64 5d 24	vi	e9	0 1
+vi ^[^\w]$ / k	5e 5b 5e 5c 77 5d 24	vi	6b	none
+vi ^[^\w]$ / s	5e 5b 5e 5c 77 5d 24	vi	73	none
+vi ^[^\w]$ / K	5e 5b 5e 5c 77 5d 24	vi	4b	none
+vi ^[^\w]$ / S	5e 5b 5e 5c 77 5d 24	vi	53	none
+vi ^[^\w]$ / ſ	5e 5b 5e 5c 77 5d 24	vi	17f	none
+vi ^[^\w]$ / K	5e 5b 5e 5c 77 5d 24	vi	212a	none
+vi ^[^\w]$ / -	5e 5b 5e 5c 77 5d 24	vi	2d	0 1
+vi ^[^\w]$ / é	5e 5b 5e 5c 77 5d 24	vi	e9	0 1
+vi ^[\w]$ / k	5e 5b 5c 77 5d 24	vi	6b	0 1
+vi ^[\w]$ / s	5e 5b 5c 77 5d 24	vi	73	0 1
+vi ^[\w]$ / K	5e 5b 5c 77 5d 24	vi	4b	0 1
+vi ^[\w]$ / S	5e 5b 5c 77 5d 24	vi	53	0 1
+vi ^[\w]$ / ſ	5e 5b 5c 77 5d 24	vi	17f	0 1
+vi ^[\w]$ / K	5e 5b 5c 77 5d 24	vi	212a	0 1
+vi ^[\w]$ / -	5e 5b 5c 77 5d 24	vi	2d	none
+vi ^[\w]$ / é	5e 5b 5c 77 5d 24	vi	e9	none
 quantified assertion \b*	5c 62 2a		61	error
 quantified assertion \B{2}	5c 42 7b 32 7d		61	error
 quantified assertion \b+	5c 62 2b		61	error

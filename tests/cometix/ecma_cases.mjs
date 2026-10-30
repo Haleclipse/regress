@@ -113,6 +113,15 @@ add('v literal ypogegrammeni', `^${c(0x1f80)}$`, 'iv', c(0x1f88))
 add('v backreference long s', `^(${c(0x17f)})\\1$`, 'iv', c(0x17f) + 's')
 add('v class long s', `^[${c(0x17f)}]$`, 'iv', 's')
 add('v literal dotless i', `^${c(0x131)}$`, 'iv', 'i')
+// With u or v and i, WordCharacters gains U+017F and KELVIN SIGN, so \W in
+// or out of a class holds neither them nor what they fold to.
+for (const flags of ['ui', 'vi']) {
+  for (const pattern of ['^[\\W]$', '^\\W$', '^[^\\W]$', '^[\\W\\d]$', '^[^\\w]$', '^[\\w]$']) {
+    for (const input of ['k', 's', 'K', 'S', c(0x17f), KELVIN, '-', c(0xe9)]) {
+      add(`${flags} ${pattern} / ${input}`, pattern, flags, input)
+    }
+  }
+}
 
 // 3. A quantifier on `\b`, `\B`, `^`, `$` or a lookbehind is a syntax error;
 //    without `u`, a lookahead may be quantified (Annex B).

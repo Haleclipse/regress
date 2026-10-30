@@ -623,6 +623,13 @@ mod tests {
                 ));
             }
         }
+        // Canonicalize reads code units: nothing above U+FFFF folds, which is
+        // what UTF-8 and UTF-16 input, read as code points, would meet.
+        for c in 0x10000..=0x10FFFF_u32 {
+            if fold_code_point(c, false) != c {
+                differences.push(format!("Canonicalize({c:#X}) is not itself"));
+            }
+        }
         assert!(differences.is_empty(), "{}", differences.join("\n"));
     }
 

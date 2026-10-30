@@ -7,7 +7,9 @@ impl GenUnicode {
     /// so `SpecialCasing.txt`'s unconditional entries count — and it keeps
     /// `ch` when that result is not exactly one code unit (`ß` → "SS",
     /// `ᾀ` → "ἈΙ") or when it would take a character at or above 128 into
-    /// ASCII (`ı` → "I", `ſ` → "S").
+    /// ASCII (`ı` → "I", `ſ` → "S"). It reads code units, so nothing above
+    /// U+FFFF folds or is folded into, even where the input is read as code
+    /// points.
     pub(crate) fn generate_uppercase(&mut self) {
         let mut full_uppercase = std::collections::HashMap::new();
         for mapping in &self.special_casing {
@@ -28,9 +30,7 @@ impl GenUnicode {
                     None => continue,
                 },
             };
-            if folded == orig
-                || (orig >= 0x80 && folded < 0x80)
-                || (orig <= 0xFFFF && folded > 0xFFFF)
+            if folded == orig || (orig >= 0x80 && folded < 0x80) || orig > 0xFFFF || folded > 0xFFFF
             {
                 continue;
             }
