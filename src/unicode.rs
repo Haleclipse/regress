@@ -566,6 +566,66 @@ mod tests {
         }
     }
 
+    /// Non-Unicode `Canonicalize` for every UTF-16 code unit against V8
+    /// (`tests/cometix/canonicalize.mjs`, Node 24): the table lookup, and the
+    /// class closure of each code unit, which must be exactly the code units
+    /// with the same Canonicalize.
+    #[test]
+    fn test_non_unicode_canonicalize_matches_v8() {
+        // The tables are Unicode 17.0 and Node 24 is Unicode 16.0. The only
+        // non-Unicode case mappings 17.0 added: the new pair U+A7CE/U+A7CF,
+        // and capitals for U+A7D3 and U+A7D5, which 16.0 has without one.
+        const UNICODE_17_UPPERCASE: [(u32, u32); 3] =
+            [(0xA7CF, 0xA7CE), (0xA7D3, 0xA7D2), (0xA7D5, 0xA7D4)];
+        let mut expected: Vec<u32> = (0..=0xFFFF).collect();
+        for line in include_str!("../tests/cometix/canonicalize.tsv").lines() {
+            let (unit, canonical) = line.split_once('\t').expect("tab");
+            let unit = u32::from_str_radix(unit, 16).expect("hex");
+            expected[unit as usize] = u32::from_str_radix(canonical, 16).expect("hex");
+        }
+        for (small, capital) in UNICODE_17_UPPERCASE {
+            assert_eq!(expected[small as usize], small, "V8 now maps {small:#06X}");
+            expected[small as usize] = capital;
+        }
+        let mut members: HashMap<u32, Vec<u32>> = HashMap::new();
+        for (unit, &canonical) in expected.iter().enumerate() {
+            members.entry(canonical).or_default().push(unit as u32);
+        }
+        let mut differences = Vec::new();
+        for unit in 0..=0xFFFF_u32 {
+            let canonical = expected[unit as usize];
+            let actual = fold_code_point(unit, false);
+            if actual != canonical {
+                differences.push(format!(
+                    "Canonicalize({unit:#06X}) = {actual:#06X}, V8 {canonical:#06X}"
+                ));
+            }
+            let mut input = CodePointSet::new();
+            input.add_one(unit);
+            let closure = add_icase_code_points(input, false);
+            let mut want = CodePointSet::new();
+            for &member in &members[&canonical] {
+                want.add_one(member);
+            }
+            if closure.intervals() != want.intervals() {
+                differences.push(format!(
+                    "closure of {unit:#06X} = {:?}, V8 {:?}",
+                    closure.intervals(),
+                    want.intervals()
+                ));
+            }
+            // A literal expands to the same members.
+            let literal = expand_code_point(unit, true, false);
+            if literal != members[&canonical] {
+                differences.push(format!(
+                    "literal {unit:#06X} = {literal:X?}, V8 {:X?}",
+                    members[&canonical]
+                ));
+            }
+        }
+        assert!(differences.is_empty(), "{}", differences.join("\n"));
+    }
+
     #[test]
     fn test_fold_interval() {
         let locs = [
