@@ -101,8 +101,17 @@ braces without u, repeated	5e 5c 75 7b 33 7d 24		75 75 75	0 3
 literal astral	5e d83d de00 24		d83d de00	0 2
 literal astral, two dots	5e 2e 2e 24		d83d de00	0 2
 literal astral in a class	5e 5b d83d de00 5d 24		de00	0 1
+braces without u in a class	5e 5b 5c 75 7b 34 31 7d 5d 2b 24		75 7b 34 31 7d	0 5
+braces without u in a class, A	5e 5b 5c 75 7b 34 31 7d 5d 24		41	none
+short \u without u	5e 5c 75 31 32 24		75 31 32	0 3
+short \u without u in a class	5e 5b 5c 75 31 32 5d 2b 24		75 31 32	0 3
+lead then non-hex without u	5e 5c 75 44 38 33 44 5c 75 24		d83d 75	0 2
 with u, pair is one code point	5e 5c 75 44 38 33 44 5c 75 44 45 30 30 24	u	d83d de00	0 2
 with u, braces	5e 5c 75 7b 31 46 36 30 30 7d 24	u	d83d de00	0 2
+with u, pair is one code point, dot	5e 2e 24	u	d83d de00	0 2
+with u, lead alone	5e 5c 75 44 38 33 44 24	u	d83d	0 1
+with u, lead alone does not split a pair	5c 75 44 38 33 44	u	d83d de00	none
+with u, short \u	5c 75 31 32	u	75 31 32	error
 quantified assertion \b*	5c 62 2a		61	error
 quantified assertion \B{2}	5c 42 7b 32 7d		61	error
 quantified assertion \b+	5c 62 2b		61	error
@@ -121,3 +130,13 @@ duplicate names / b	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 
 duplicate names, none participated	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 3f 5c 6b 3c 6e 3e 24			0 0
 astral group name	28 3f 3c d835 dc9c 3e 78 29		78	0 1
 astral group name, escaped	28 3f 3c 5c 75 7b 31 64 34 39 63 7d 3e 78 29		78	0 1
+astral group name, escaped pair	28 3f 3c 5c 75 44 38 33 35 5c 75 44 43 39 43 3e 78 29		78	0 1
+astral group name, backreference	5e 28 3f 3c d835 dc9c 3e 78 29 5c 6b 3c d835 dc9c 3e 24		78 78	0 2
+astral group name, escaped backreference	5e 28 3f 3c d835 dc9c 3e 78 29 5c 6b 3c 5c 75 7b 31 64 34 39 63 7d 3e 24		78 78	0 2
+astral group name, u	28 3f 3c d835 dc9c 3e 78 29	u	78	0 1
+astral group name, later part	28 3f 3c 61 d835 dc9c 3e 78 29		78	0 1
+group name, lone lead surrogate	28 3f 3c 61 d835 3e 78 29		78	error
+group name, lone escaped lead surrogate	28 3f 3c 61 5c 75 44 38 33 35 3e 78 29		78	error
+group name, escaped > ends it	5e 28 3f 3c 61 5c 75 30 30 33 65 3e 78 29 24		3e 78	0 2
+group name, escaped > ends it, u	5e 28 3f 3c 61 5c 75 30 30 33 65 3e 78 29 24	u	3e 78	0 2
+group name, escaped > then >	5e 28 3f 3c 61 5c 75 30 30 33 65 3e 3e 78 29 24		3e 3e 78	0 3

@@ -1543,7 +1543,9 @@ where
             }
             // CharacterEscape :: RegExpUnicodeEscapeSequence
             'u' => {
-                if let Some(c) = self.try_escape_unicode_sequence() {
+                if let Some(c) =
+                    self.try_escape_unicode_sequence(self.flags.unicode || self.flags.unicode_sets)
+                {
                     Ok(c)
                 } else if !self.flags.unicode {
                     // CharacterEscape :: IdentityEscape :: SourceCharacterIdentityEscape
@@ -1757,12 +1759,16 @@ where
         }
     }
 
+    /// RegExpUnicodeEscapeSequence after the `u`. With `unicode_mode` (the
+    /// `u`/`v` flags, and group names in every mode) that is `{CodePoint}` or
+    /// Hex4Digits, a lead surrogate joined with a following `\u` trail; without
+    /// it, Hex4Digits alone, one code unit.
     #[allow(clippy::branches_sharing_code)]
-    fn try_escape_unicode_sequence(&mut self) -> Option<u32> {
+    fn try_escape_unicode_sequence(&mut self, unicode_mode: bool) -> Option<u32> {
         let mut orig_input = self.input.clone();
 
         // Support \u{X..X} (Unicode CodePoint)
-        if self.try_consume('{') {
+        if unicode_mode && self.try_consume('{') {
             let mut s = String::new();
             loop {
                 match self.next().and_then(char::from_u32) {
@@ -1804,7 +1810,7 @@ where
             }
             match u16::from_str_radix(&s, 16) {
                 Ok(u) => {
-                    if (0xD800..=0xDBFF).contains(&u) {
+                    if unicode_mode && (0xD800..=0xDBFF).contains(&u) {
                         // Found a high surrogate. Try to parse a low surrogate next
                         // to see if we can rebuild the original `char`
 
@@ -1835,7 +1841,8 @@ where
                         })
                     } else {
                         // If `u` is not a surrogate or is a low surrogate we can directly return it,
-                        // since all paired low surrogates should have been handled above.
+                        // since all paired low surrogates should have been handled above; without
+                        // `unicode_mode` a high surrogate is one code unit as well.
                         Some(u as u32)
                     }
                 }
@@ -1855,16 +1862,7 @@ where
         let orig_input = self.input.clone();
         let mut group_name = String::new();
 
-        if let Some(mut c) = self.next().and_then(char::from_u32) {
-            if c == '\\' && self.try_consume('u') {
-                if let Some(escaped) = self.try_escape_unicode_sequence().and_then(char::from_u32) {
-                    c = escaped;
-                } else {
-                    self.input = orig_input;
-                    return None;
-                }
-            }
-
+        if let Some(c) = self.next_group_name_char() {
             if interval_contains(id_start_ranges(), c.into()) || c == '$' || c == '_' {
                 group_name.push(c);
             } else {
@@ -1877,18 +1875,10 @@ where
         }
 
         loop {
-            if let Some(mut c) = self.next().and_then(char::from_u32) {
-                if c == '\\' && self.try_consume('u') {
-                    if let Some(escaped) =
-                        self.try_escape_unicode_sequence().and_then(char::from_u32)
-                    {
-                        c = escaped;
-                    } else {
-                        self.input = orig_input;
-                        return None;
-                    }
-                }
-
+            if let Some(c) = self.next_group_name_char() {
+                // An escaped `>` ends the name as well, as in V8 and
+                // JavaScriptCore; a literal `>` after it is the group's first
+                // character.
                 if c == '>' {
                     break;
                 }
@@ -1908,6 +1898,28 @@ where
         }
 
         Some(group_name)
+    }
+
+    /// One character of a RegExpIdentifierName: `\` and a
+    /// RegExpUnicodeEscapeSequence[+UnicodeMode], without `u`/`v` a
+    /// UnicodeLeadSurrogate UnicodeTrailSurrogate pair written as two code
+    /// units, or a code point. \return None for anything that is not a
+    /// character (a lone surrogate, `\` without a unicode escape).
+    fn next_group_name_char(&mut self) -> Option<char> {
+        let c = self.next()?;
+        if c == '\\' as u32 {
+            if !self.try_consume('u') {
+                return None;
+            }
+            return self
+                .try_escape_unicode_sequence(true)
+                .and_then(char::from_u32);
+        }
+        if !(self.flags.unicode || self.flags.unicode_sets) && (0xD800..=0xDBFF).contains(&c) {
+            let trail = self.input.next_if(|t| (0xDC00..=0xDFFF).contains(t))?;
+            return char::from_u32(0x10000 + ((c - 0xD800) << 10) + (trail - 0xDC00));
+        }
+        char::from_u32(c)
     }
 
     // Quickly parse all capture groups.

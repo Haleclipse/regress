@@ -82,8 +82,17 @@ add('braces without u, repeated', '^\\u{3}$', '', 'uuu')
 add('literal astral', `^${SMILE}$`, '', SMILE)
 add('literal astral, two dots', '^..$', '', SMILE)
 add('literal astral in a class', `^[${SMILE}]$`, '', c(0xde00))
+add('braces without u in a class', '^[\\u{41}]+$', '', 'u{41}')
+add('braces without u in a class, A', '^[\\u{41}]$', '', 'A')
+add('short \\u without u', '^\\u12$', '', 'u12')
+add('short \\u without u in a class', '^[\\u12]+$', '', 'u12')
+add('lead then non-hex without u', '^\\uD83D\\u$', '', c(0xd83d) + 'u')
 add('with u, pair is one code point', '^\\uD83D\\uDE00$', 'u', SMILE)
 add('with u, braces', '^\\u{1F600}$', 'u', SMILE)
+add('with u, pair is one code point, dot', '^.$', 'u', SMILE)
+add('with u, lead alone', '^\\uD83D$', 'u', c(0xd83d))
+add('with u, lead alone does not split a pair', '\\uD83D', 'u', SMILE)
+add('with u, short \\u', '\\u12', 'u', 'u12')
 
 // 3. A quantifier on `\b`, `\B`, `^`, `$` or a lookbehind is a syntax error;
 //    without `u`, a lookahead may be quantified (Annex B).
@@ -100,8 +109,19 @@ for (const input of ['aa', 'bb', 'ab', 'ba', 'a', 'b']) {
 add('duplicate names, none participated', '^(?:(?<n>a)|(?<n>b))?\\k<n>$', '', '')
 
 // 5. A group name holding an astral character, written as code units.
-add('astral group name', `(?<${String.fromCodePoint(0x1d49c)}>x)`, '', 'x')
+const SCRIPT_A = String.fromCodePoint(0x1d49c)
+add('astral group name', `(?<${SCRIPT_A}>x)`, '', 'x')
 add('astral group name, escaped', '(?<\\u{1d49c}>x)', '', 'x')
+add('astral group name, escaped pair', '(?<\\uD835\\uDC9C>x)', '', 'x')
+add('astral group name, backreference', `^(?<${SCRIPT_A}>x)\\k<${SCRIPT_A}>$`, '', 'xx')
+add('astral group name, escaped backreference', `^(?<${SCRIPT_A}>x)\\k<\\u{1d49c}>$`, '', 'xx')
+add('astral group name, u', `(?<${SCRIPT_A}>x)`, 'u', 'x')
+add('astral group name, later part', `(?<a${SCRIPT_A}>x)`, '', 'x')
+add('group name, lone lead surrogate', `(?<a${c(0xd835)}>x)`, '', 'x')
+add('group name, lone escaped lead surrogate', '(?<a\\uD835>x)', '', 'x')
+add('group name, escaped > ends it', '^(?<a\\u003e>x)$', '', '>x')
+add('group name, escaped > ends it, u', '^(?<a\\u003e>x)$', 'u', '>x')
+add('group name, escaped > then >', '^(?<a\\u003e>>x)$', '', '>>x')
 
 const hex = units => units.map(unit => unit.toString(16)).join(' ')
 const lines = cases.map(({ name, pattern, flags, input }) => {

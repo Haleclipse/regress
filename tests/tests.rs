@@ -1478,13 +1478,18 @@ fn run_regexp_unicode_escape() {
 #[rustfmt::skip]
 fn run_regexp_unicode_escape_tc(tc: TestConfig) {
     // From 262 test/language/literals/regexp/u-unicode-esc.js
-    tc.compilef(r#"\u{0}"#, "").test_succeeds("\u{0}");
-    tc.compilef(r#"\u{1}"#, "").test_succeeds("\u{1}");
-    tc.compilef(r#"\u{1}"#, "").test_fails("u");
-    tc.compilef(r#"\u{3f}"#, "").test_succeeds("?");
-    tc.compilef(r#"\u{000000003f}"#, "").test_succeeds("?");
-    tc.compilef(r#"\u{3F}"#, "").test_succeeds("?");
-    tc.compilef(r#"\u{10ffff}"#, "").test_succeeds("\u{10ffff}");
+    tc.compilef(r#"\u{0}"#, "u").test_succeeds("\u{0}");
+    tc.compilef(r#"\u{1}"#, "u").test_succeeds("\u{1}");
+    tc.compilef(r#"\u{1}"#, "u").test_fails("u");
+    tc.compilef(r#"\u{3f}"#, "u").test_succeeds("?");
+    tc.compilef(r#"\u{000000003f}"#, "u").test_succeeds("?");
+    tc.compilef(r#"\u{3F}"#, "u").test_succeeds("?");
+    tc.compilef(r#"\u{10ffff}"#, "u").test_succeeds("\u{10ffff}");
+
+    // Without `u` the braces are not part of the escape: `\u` is `u` (Annex B)
+    // and `{3}` quantifies it.
+    tc.compilef(r#"^\u{3}$"#, "").test_succeeds("uuu");
+    tc.compilef(r#"^\u{3}$"#, "").test_fails("\u{3}");
 }
 
 #[test]
@@ -1782,16 +1787,22 @@ fn test_escapes_folding() {
     test_with_configs(test_escapes_folding_tc)
 }
 
+/// The `\uXXXX` escape for `c`, which is an escape without `u` as well (the
+/// braced form is not).
+fn hex4_escape(c: u32) -> String {
+    format!(r"\u{c:04X}")
+}
+
 fn test_escapes_folding_tc(tc: TestConfig) {
     // Regression test for failing to fold characters which come from escapes.
-    tc.test_match_fails(r"\u{41}", "", "a");
-    tc.test_match_succeeds(r"\u{41}", "", "A");
-    tc.test_match_fails(r"\u{61}", "", "A");
-    tc.test_match_succeeds(r"\u{61}", "", "a");
-    tc.test_match_succeeds(r"\u{41}", "i", "a");
-    tc.test_match_succeeds(r"\u{41}", "i", "A");
-    tc.test_match_succeeds(r"\u{61}", "i", "a");
-    tc.test_match_succeeds(r"\u{61}", "i", "A");
+    tc.test_match_fails(&hex4_escape(0x41), "", "a");
+    tc.test_match_succeeds(&hex4_escape(0x41), "", "A");
+    tc.test_match_fails(&hex4_escape(0x61), "", "A");
+    tc.test_match_succeeds(&hex4_escape(0x61), "", "a");
+    tc.test_match_succeeds(&hex4_escape(0x41), "i", "a");
+    tc.test_match_succeeds(&hex4_escape(0x41), "i", "A");
+    tc.test_match_succeeds(&hex4_escape(0x61), "i", "a");
+    tc.test_match_succeeds(&hex4_escape(0x61), "i", "A");
 }
 
 #[test]
@@ -1803,38 +1814,38 @@ fn test_high_folds_tc(tc: TestConfig) {
     // Regression test for bogus folding.
     // We incorrectly folded certain characters in delta blocks:
     // we folded U+100 to U+101 (correctly) but then U+101 to U+102 (wrong).
-    tc.test_match_succeeds(r"\u{100}", "", "\u{100}");
-    tc.test_match_succeeds(r"\u{100}", "i", "\u{100}");
+    tc.test_match_succeeds(&hex4_escape(0x100), "", "\u{100}");
+    tc.test_match_succeeds(&hex4_escape(0x100), "i", "\u{100}");
 
-    tc.test_match_fails(r"\u{100}", "", "\u{101}");
-    tc.test_match_succeeds(r"\u{100}", "i", "\u{101}");
+    tc.test_match_fails(&hex4_escape(0x100), "", "\u{101}");
+    tc.test_match_succeeds(&hex4_escape(0x100), "i", "\u{101}");
 
-    tc.test_match_succeeds(r"\u{101}", "", "\u{101}");
-    tc.test_match_succeeds(r"\u{101}", "i", "\u{101}");
+    tc.test_match_succeeds(&hex4_escape(0x101), "", "\u{101}");
+    tc.test_match_succeeds(&hex4_escape(0x101), "i", "\u{101}");
 
-    tc.test_match_fails(r"\u{101}", "", "\u{102}");
-    tc.test_match_fails(r"\u{101}", "i", "\u{102}");
+    tc.test_match_fails(&hex4_escape(0x101), "", "\u{102}");
+    tc.test_match_fails(&hex4_escape(0x101), "i", "\u{102}");
 
     // Exercise a "mod 4 range":
     //   U+1B8 folds to U+1B9
     //   U+1BC folds to U+1BD
     // Codepoints between fold to themselves.
-    tc.test_match_succeeds(r"\u{1B8}", "", "\u{1B8}");
-    tc.test_match_succeeds(r"\u{1B8}", "i", "\u{1B8}");
-    tc.test_match_fails(r"\u{1B8}", "", "\u{1B9}");
-    tc.test_match_succeeds(r"\u{1B8}", "i", "\u{1B9}");
-    tc.test_match_succeeds(r"\u{1B9}", "", "\u{1B9}");
-    tc.test_match_succeeds(r"\u{1B9}", "i", "\u{1B9}");
-    tc.test_match_fails(r"\u{1B9}", "", "\u{1BA}");
-    tc.test_match_fails(r"\u{1B9}", "i", "\u{1BA}");
-    tc.test_match_succeeds(r"\u{1BC}", "", "\u{1BC}");
-    tc.test_match_succeeds(r"\u{1BC}", "i", "\u{1BC}");
-    tc.test_match_fails(r"\u{1BC}", "", "\u{1BD}");
-    tc.test_match_succeeds(r"\u{1BC}", "i", "\u{1BD}");
-    tc.test_match_succeeds(r"\u{1BD}", "", "\u{1BD}");
-    tc.test_match_succeeds(r"\u{1BD}", "i", "\u{1BD}");
-    tc.test_match_fails(r"\u{1BD}", "", "\u{1BE}");
-    tc.test_match_fails(r"\u{1BD}", "i", "\u{1BE}");
+    tc.test_match_succeeds(&hex4_escape(0x1B8), "", "\u{1B8}");
+    tc.test_match_succeeds(&hex4_escape(0x1B8), "i", "\u{1B8}");
+    tc.test_match_fails(&hex4_escape(0x1B8), "", "\u{1B9}");
+    tc.test_match_succeeds(&hex4_escape(0x1B8), "i", "\u{1B9}");
+    tc.test_match_succeeds(&hex4_escape(0x1B9), "", "\u{1B9}");
+    tc.test_match_succeeds(&hex4_escape(0x1B9), "i", "\u{1B9}");
+    tc.test_match_fails(&hex4_escape(0x1B9), "", "\u{1BA}");
+    tc.test_match_fails(&hex4_escape(0x1B9), "i", "\u{1BA}");
+    tc.test_match_succeeds(&hex4_escape(0x1BC), "", "\u{1BC}");
+    tc.test_match_succeeds(&hex4_escape(0x1BC), "i", "\u{1BC}");
+    tc.test_match_fails(&hex4_escape(0x1BC), "", "\u{1BD}");
+    tc.test_match_succeeds(&hex4_escape(0x1BC), "i", "\u{1BD}");
+    tc.test_match_succeeds(&hex4_escape(0x1BD), "", "\u{1BD}");
+    tc.test_match_succeeds(&hex4_escape(0x1BD), "i", "\u{1BD}");
+    tc.test_match_fails(&hex4_escape(0x1BD), "", "\u{1BE}");
+    tc.test_match_fails(&hex4_escape(0x1BD), "i", "\u{1BE}");
 }
 
 #[test]
