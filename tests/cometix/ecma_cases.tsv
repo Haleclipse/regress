@@ -119,6 +119,9 @@ quantified assertion ^*	5e 2a		61	error
 quantified assertion $+	24 2b		61	error
 quantified assertion (?<=a)*	28 3f 3c 3d 61 29 2a		61	error
 quantified assertion (?<!a)?	28 3f 3c 21 61 29 3f		61	error
+quantified assertion \b?, u	5c 62 3f	u	61	error
+\b then a brace that is not a quantifier	5c 62 7b 61		78 7b 61	1 3
+\B then a lone brace	2d 5c 42 7b		2d 7b	0 2
 quantified lookahead, no u	28 3f 3d 61 29 2a 61		61	0 1
 quantified lookahead, u	28 3f 3d 61 29 2a 61	u	61	error
 duplicate names / aa	5e 28 3f 3a 28 3f 3c 6e 3e 61 29 7c 28 3f 3c 6e 3e 62 29 29 5c 6b 3c 6e 3e 24		61 61	0 2

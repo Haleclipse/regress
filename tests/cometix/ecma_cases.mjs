@@ -99,6 +99,9 @@ add('with u, short \\u', '\\u12', 'u', 'u12')
 for (const pattern of ['\\b*', '\\B{2}', '\\b+', '^*', '$+', '(?<=a)*', '(?<!a)?']) {
   add(`quantified assertion ${pattern}`, pattern, '', 'a')
 }
+add('quantified assertion \\b?, u', '\\b?', 'u', 'a')
+add('\\b then a brace that is not a quantifier', '\\b{a', '', 'x{a')
+add('\\B then a lone brace', '-\\B{', '', '-{')
 add('quantified lookahead, no u', '(?=a)*a', '', 'a')
 add('quantified lookahead, u', '(?=a)*a', 'u', 'a')
 
